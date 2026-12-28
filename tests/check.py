@@ -30,7 +30,7 @@ try:
     time.sleep(.45)
     shot('ordinary')
     print(label())
-    assert label()=='极高'
+    assert label()=='Extra High'
     print('Testing light theme following the host')
     js("window.setPreviewTheme('light')"); time.sleep(.35)
     assert js("return document.getElementById('demo').getAttribute('data-theme')")=='light'
@@ -46,11 +46,11 @@ try:
     time.sleep(.2)
     assert not find('.card').is_displayed()
     ActionChains(browser).move_to_element(browser.find_element('css selector','h1')).pause(.05).move_to_element(find('.chip')).pause(.5).perform()
-    assert find('.bubble').text=='选择推理强度Ctrl+Shift' and js("return document.querySelector('#demo').shadowRoot.querySelector('.bubble kbd').textContent")=='Ctrl+Shift'
+    assert find('.bubble').text=='Select reasoning effortCtrl+Shift' and js("return document.querySelector('#demo').shadowRoot.querySelector('.bubble kbd').textContent")=='Ctrl+Shift'
     find('.chip').click()
     time.sleep(.25)
     ActionChains(browser).move_to_element(find('.bolt')).pause(.5).perform()
-    assert find('.bubble').text=='用量更多'
+    assert find('.bubble').text=='Uses more quota'
     ActionChains(browser).move_to_element(find('.reset')).pause(.55).perform()
     assert not find('.bubble').is_displayed()
     ActionChains(browser).move_to_element(find('.slide')).perform()
@@ -61,7 +61,7 @@ try:
     assert js("return getComputedStyle(q('.card')).cursor")=='default'
     find('.slide').send_keys(Keys.HOME)
     time.sleep(.42)
-    assert label()=='轻度'
+    assert label()=='Light'
     def center():
         return js("const k=q('.knob').getBoundingClientRect();return k.x+k.width/2-q('.bar').getBoundingClientRect().left")
     def spin():
@@ -79,7 +79,7 @@ try:
     WebDriverWait(browser,2).until(lambda _: abs(center()-13)<.3)
     ActionChains(browser).move_to_element_with_offset(find('.slide'),-75,0).click_and_hold().move_by_offset(25,0).pause(.35).perform()
     assert js("return getComputedStyle(q('.slide')).cursor")=='default'
-    assert label()=='中' and abs(center()-38)<.6 and find('.chip-level').text=='轻度', center()
+    assert label()=='Medium' and abs(center()-38)<.6 and find('.chip-level').text=='Light', center()
     ActionChains(browser).release().perform()
     time.sleep(.36)
     assert abs(center()-46.6)<.4
@@ -146,17 +146,17 @@ try:
     assert js('return document.querySelector("#demo").shadowRoot.querySelectorAll(".ticks i").length')==3
     assert find('.note').is_displayed() and not find('.model').is_displayed()
     find('.inf').click()
-    assert label()=='Ultra'
+    assert label()=='Max'
     find('.reset').click()
-    assert label()=='高'
+    assert label()=='High'
     assert find('.bolt').get_attribute('aria-pressed')=='false'
     ActionChains(browser).move_to_element(find('.inf')).click_and_hold().pause(.5).send_keys(Keys.ESCAPE).release().perform()
-    assert label()=='高' and find('.chip-level').text=='高'
+    assert label()=='High' and find('.chip-level').text=='High'
     assert find('.inf').get_attribute('aria-pressed')=='false'
     time.sleep(.4)
     slider=find('.slide')
     ActionChains(browser).move_to_element(slider).click_and_hold().move_by_offset(-75,0).pause(.1).perform()
-    assert label()=='轻度' and js('return state.current.reasoningEffort')=='high'
+    assert label()=='Light' and js('return state.current.reasoningEffort')=='high'
     ActionChains(browser).release().perform()
     assert js('return state.current.reasoningEffort')=='low'
     ActionChains(browser).move_to_element(slider).click_and_hold().move_to_element(find('.inf')).pause(1.45).release().perform()
@@ -173,7 +173,7 @@ try:
     find('input').send_keys('Astra',Keys.ENTER)
     js("directory.select = async () => ({ok:false,error:{message:'模拟拒绝'}})")
     find('.slide').send_keys(Keys.HOME)
-    assert label()=='极高' and find('.msg span').text=='模拟拒绝'
+    assert label()=='Extra High' and find('.msg span').text=='模拟拒绝'
     find('.slide').send_keys(Keys.ESCAPE)
     assert not find('.card').is_displayed()
     print('PASS offline')

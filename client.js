@@ -8,9 +8,9 @@
   const PULL = 300, HOLD = 1000, PIN_NOTE = 2000;
   const clamp = x => Math.max(0, Math.min(1, x));
   const labels = new Map(Object.entries({
-    none: '关闭', off: '关闭', minimal: '极低', low: '轻度', light: '轻度',
-    medium: '中', normal: '中', high: '高', xhigh: '极高', 'extra-high': '极高',
-    extra_high: '极高', max: 'Ultra', ultra: 'Ultra', on: '开启'
+    none: 'Off', off: 'Off', minimal: 'Minimal', low: 'Light', light: 'Light',
+    medium: 'Medium', normal: 'Medium', high: 'High', xhigh: 'Extra High', 'extra-high': 'Extra High',
+    extra_high: 'Extra High', max: 'Max', ultra: 'Ultra', on: 'On'
   }));
 
   function levels(provider, model) {
@@ -19,8 +19,7 @@
     // Keep catalog order and opaque ids. Follow the built-in selector's Off rule.
     return (reasoning?.efforts || [])
       .filter(e => !official || e.id !== 'off' || reasoning.defaultEffort === 'off')
-      .map(e => ({ id: e.id, label: e.id.toLowerCase() === 'max' && reasoning.efforts.some(v => v.id.toLowerCase() === 'ultra')
-        ? 'Max' : labels.get(e.id.toLowerCase()) || e.name || e.id }));
+      .map(e => ({ id: e.id, label: labels.get(e.id.toLowerCase()) || e.name || e.id }));
   }
 
   const css = `
@@ -203,31 +202,31 @@
     <button type="button" class="chip" aria-haspopup="dialog" aria-expanded="false">
       ${icon('bolt')}<span class="chip-name cut"></span><span class="chip-level cut"></span>
     </button>
-    <div class="card" role="dialog" aria-label="模型与推理强度" popover="manual" hidden>
+    <div class="card" role="dialog" aria-label="Model and reasoning effort" popover="manual" hidden>
       <div class="main">
-        <button class="corner bolt" type="button" aria-label="闪电特效">${icon('bolt')}</button>
-        <button class="corner reset" type="button" aria-label="重置">${icon('reset')}</button>
-        <button class="heading" type="button" aria-label="切换模型">
+        <button class="corner bolt" type="button" aria-label="Lightning effect">${icon('bolt')}</button>
+        <button class="corner reset" type="button" aria-label="Reset">${icon('reset')}</button>
+        <button class="heading" type="button" aria-label="Switch model">
           <span class="level cut" aria-live="polite"></span>
           <span class="model"><span class="cut"></span>${icon('next')}</span>
-          <span class="hint" hidden>继续按住即可启用</span>
+          <span class="hint" hidden>Keep holding to enable</span>
         </button>
-        <div class="note" aria-hidden="true">使用额度消耗更快</div>
+        <div class="note" aria-hidden="true">Uses quota faster</div>
         <div class="bar">
           <div class="rail"><div class="paint"><i class="veil"></i><div class="sky"></div></div><div class="ticks"></div></div>
-          <div class="slide" role="slider" aria-label="推理强度" aria-valuemin="0" tabindex="0"></div>
+          <div class="slide" role="slider" aria-label="Reasoning effort" aria-valuemin="0" tabindex="0"></div>
           <div class="burst" aria-hidden="true"></div>
           <svg class="bridge" aria-hidden="true"><path/></svg>
           <div class="knob"></div>
-          <button class="inf" type="button" aria-label="长按锁定最高档">${infIcon}</button>
+          <button class="inf" type="button" aria-label="Hold to lock the highest level">${infIcon}</button>
         </div>
         <div class="empty" hidden></div>
       </div>
       <div class="picker" hidden>
-        <div class="head"><button class="back" type="button" aria-label="返回">${icon('back')}</button><input placeholder="搜索模型或提供方" aria-label="搜索模型或提供方" type="search"></div>
+        <div class="head"><button class="back" type="button" aria-label="Back">${icon('back')}</button><input placeholder="Search models or providers" aria-label="Search models or providers" type="search"></div>
         <div class="list"></div>
       </div>
-      <div class="msg" role="status" hidden><span></span><button class="retry" type="button">重试</button></div>
+      <div class="msg" role="status" hidden><span></span><button class="retry" type="button">Retry</button></div>
     </div>
     <div class="bubble" role="tooltip" popover="manual" hidden></div>`;
 
@@ -430,9 +429,9 @@
       el.onpointerleave=hideBubble;
       el.addEventListener('pointerdown',hideBubble);
     }
-    tooltip(chip,()=>({label:'选择推理强度',keys:'Ctrl+Shift'}));
-    tooltip($('.bolt'),()=> '用量更多');
-    tooltip(inf,()=> pinned ? '取消锁定最高档' : 'Persistent');
+    tooltip(chip,()=>({label:'Select reasoning effort',keys:'Ctrl+Shift'}));
+    tooltip($('.bolt'),()=> 'Uses more quota');
+    tooltip(inf,()=> pinned ? 'Unlock highest level' : 'Persistent');
     function place() {
       if (!open) return;
       const box = chip.getBoundingClientRect(), w = card.offsetWidth, h = card.offsetHeight;
@@ -466,7 +465,7 @@
           row.setAttribute('aria-current', String(selected));
           node('span', row, 'cut', row.title);
           const n = levels(group.id, m).length;
-          node('small', row, '', selected ? '✓' : n ? n+' 档' : '无档位');
+          node('small', row, '', selected ? '✓' : n ? n+' '+(n===1?'level':'levels') : 'No levels');
           row.onclick = () => {
             if (selected) return page(false);
             const choices = levels(group.id, m);
@@ -475,19 +474,19 @@
           };
         }
       }
-      if (!list.children.length) node('div', list, 'empty', snapshot.status==='loading' ? '加载中…' : q ? '没有匹配的模型' : '暂无可用模型');
-      for (const f of snapshot.failures || []) node('div',list,'empty',(f.name||f.id)+' 加载失败 · '+f.message);
+      if (!list.children.length) node('div', list, 'empty', snapshot.status==='loading' ? 'Loading…' : q ? 'No matching models' : 'No models available');
+      for (const f of snapshot.failures || []) node('div',list,'empty',(f.name||f.id)+' failed to load · '+f.message);
     }
 
     function render() {
-      const active = options[index]?.label || (model?.reasoning ? current?.reasoningEffort || '默认' : snapshot.retainedEffort || '');
+      const active = options[index]?.label || (model?.reasoning ? current?.reasoningEffort || 'Default' : snapshot.retainedEffort || '');
       const previewIndex = gesture?.index ?? pendingChoice?.index ?? index;
       const preview = options[previewIndex]?.label || active;
       const holding = phase==='hold', merged=phase==='merged';
       const isPinned = pendingChoice?.pin ?? (pinned && (!gesture || gesture.unlock));
       const ultra = preview === 'Ultra';
       const mode = holding ? 'hold' : merged ? 'merged' : isPinned ? 'pinned' : ultra ? 'ultra' : 'plain';
-      const title = holding || merged || isPinned ? 'Persistent' : preview || '推理强度';
+      const title = holding || merged || isPinned ? 'Persistent' : preview || 'Reasoning effort';
       chip.dataset.mode = pinned ? 'pinned' : active === 'Ultra' ? 'ultra' : 'plain';
       const chipLabel=pinned ? 'Persistent' : active;
       const level=$('.chip-level');
@@ -508,7 +507,7 @@
       const showNote=!holding && !merged && (isPinned ? pinNote : ultra);
       $('.model').hidden = holding || !!transient || (isPinned && showNote);
       $('.hint').hidden = !holding && !transient;
-      $('.hint').textContent = holding ? '继续按住即可启用' : transient;
+      $('.hint').textContent = holding ? 'Keep holding to enable' : transient;
       $('.note').classList.toggle('visible',showNote);
       $('.note').setAttribute('aria-hidden',String(!showNote));
       $('.heading').disabled=!!gesture;
@@ -525,8 +524,8 @@
       if (picking) return;
       bar.hidden = options.length < 2;
       $('.empty').hidden = !bar.hidden;
-      $('.empty').textContent = !model ? snapshot.status==='loading' ? '正在加载模型…' : '点击上方名称选择模型'
-        : options.length ? '此模型仅支持一个档位' : '此模型不支持调节推理强度';
+      $('.empty').textContent = !model ? snapshot.status==='loading' ? 'Loading models…' : 'Click the model name above to choose a model'
+        : options.length ? 'This model supports only one level' : 'This model does not support reasoning effort';
       if (bar.hidden) { setOrbit(false); return; }
       const progress = gesture?.t ?? pos(previewIndex,options.length);
       const cosmic = isPinned || ultra || !!phase;
@@ -548,7 +547,7 @@
       slide.setAttribute('aria-valuetext',title);
       inf.disabled = !editable();
       inf.setAttribute('aria-pressed',String(pinned));
-      inf.setAttribute('aria-label',pinned ? '取消锁定最高档' : '长按锁定最高档');
+      inf.setAttribute('aria-label',pinned ? 'Unlock highest level' : 'Hold to lock the highest level');
       const ticks = $('.ticks');
       if (ticks.children.length !== options.length) {
         ticks.replaceChildren();
@@ -570,7 +569,7 @@
       current = snapshot.current;
       const group = snapshot.groups.find(g => g.id === current?.provider);
       model = group?.models.find(m => m.id === current.model);
-      caption = model?.name || current?.model || (snapshot.status === 'loading' ? '加载中…' : '选择模型');
+      caption = model?.name || current?.model || (snapshot.status === 'loading' ? 'Loading…' : 'Select model');
       options = levels(group?.id,model);
       index = options.findIndex(e => e.id === (current?.reasoningEffort ?? model?.reasoning?.defaultEffort));
       if (!saving && pinned && model && (index !== options.length-1 || index < 1)) {
@@ -598,7 +597,7 @@
           const selection = {provider, model:target.id};
           if (effort !== undefined) selection.reasoningEffort = effort;
           const r = await directory.select(selection);
-          if (!r?.ok) throw new Error(r?.error?.message || '无法保存选择，请重试');
+          if (!r?.ok) throw new Error(r?.error?.message || 'Could not save the selection. Please try again.');
         }
         if (!alive) return;
         setPinned(pin);
@@ -606,7 +605,7 @@
         remember();
         if (switchModel && open) page(false);
       } catch (e) {
-        error = e.message || '无法保存选择';
+        error = e.message || 'Could not save the selection';
       } finally {
         pendingChoice=null;
         saving = false;
@@ -621,7 +620,7 @@
     async function load() {
       error='';
       try { await directory.load(); }
-      catch(e) { if (alive) {error=e.message || '模型加载失败'; render();} }
+      catch(e) { if (alive) {error=e.message || 'Failed to load models'; render();} }
     }
     function page(models) {
       hideBubble();
@@ -777,7 +776,7 @@
       cancel(false);
       if (unlock) { setPinned(false); remember(); render(); }
       else if (ready) commit(options.length-1,true);
-      else if (button || keyboard) tip('按住至白球合并，再松开');
+      else if (button || keyboard) tip('Hold until the white ball merges, then release');
       else commit(i);
     }
     bar.onpointerup = e => {
