@@ -1,5 +1,7 @@
 # Codex 推理滑条
 
+**简体中文** · [English](README.en.md)
+
 用于 DeepSeek Harness 的输入框模型选择器。界面自动跟随 Harness 的亮色 / 暗色主题。直接双击 `preview.html` 可以在浏览器里试用（右上角按钮可切换亮色 / 暗色预览）。预览页面中的 GPT-6.3 Astra 和其他示例均为模拟数据。
 
 ## 界面预览
