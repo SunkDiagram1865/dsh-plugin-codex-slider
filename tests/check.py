@@ -109,9 +109,18 @@ try:
     assert find('.note').is_displayed()
     ActionChains(browser).move_to_element(find('.inf')).pause(.45).perform()
     assert find('.bubble').text=='Persistent'
+    print('Testing inf click = instant Persistent; dragging to inf = animated hold')
     find('.inf').click()
-    assert label()=='Ultra'
-    a=ActionChains(browser).move_to_element(find('.inf')).click_and_hold().pause(.46)
+    time.sleep(.25)
+    assert label()=='Persistent' and find('.chip-level').text=='Persistent'
+    assert find('.card').get_attribute('data-mode')=='pinned'
+    assert not find('.hint').is_displayed() and js("return getComputedStyle(q('.inf .ink')).opacity")=='0'
+    assert find('.inf').get_attribute('aria-pressed')=='true'
+    find('.inf').click()
+    time.sleep(.25)
+    assert label()=='Ultra' and find('.chip-level').text=='Ultra'
+    assert find('.inf').get_attribute('aria-pressed')=='false'
+    a=ActionChains(browser).move_to_element(find('.knob')).click_and_hold().move_to_element(find('.inf')).pause(.46)
     a.perform()
     assert label()=='Persistent'
     assert find('.hint').is_displayed() and js("return q('.bridge path').hasAttribute('d')")
@@ -150,7 +159,7 @@ try:
     find('.reset').click()
     assert label()=='High'
     assert find('.bolt').get_attribute('aria-pressed')=='false'
-    ActionChains(browser).move_to_element(find('.inf')).click_and_hold().pause(.5).send_keys(Keys.ESCAPE).release().perform()
+    ActionChains(browser).move_to_element(find('.knob')).click_and_hold().move_to_element(find('.inf')).pause(.5).send_keys(Keys.ESCAPE).release().perform()
     assert label()=='High' and find('.chip-level').text=='High'
     assert find('.inf').get_attribute('aria-pressed')=='false'
     time.sleep(.4)

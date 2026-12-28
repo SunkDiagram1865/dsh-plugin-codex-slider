@@ -738,11 +738,6 @@
       if (gesture.id!==e.pointerId) return;
       const {x:at,y}=pointer(e);
       const nearInfinity=at>=width-(phase?37:32) && Math.abs(y-14)<=33;
-      if (gesture.unlock && at<width-37) {
-        gesture.unlock=gesture.button=false;
-      }
-      if (gesture.button && !nearInfinity) return cancel();
-      if (gesture.unlock) return;
       const t=nearInfinity?1:clamp((at-gesture.offset-13)/Math.max(1,width-62));
       const i=Math.round(t*(options.length-1));
       const refresh=gesture.index!==i || nearInfinity!==!!phase;
@@ -755,28 +750,28 @@
     }
     bar.onpointerdown = e => {
       if (!editable() || gesture || !e.isPrimary || e.button !== 0) return;
+      // The ∞ button is a plain toggle: a click enables/unlocks Persistent at once.
+      // Only dragging the knob to ∞ starts the charge/merge animation.
+      if (inf.contains(e.target)) return;
       e.preventDefault();
       transient = '';
       hideBubble();
       hover(-1);
-      const button = inf.contains(e.target);
-      (button ? inf : slide).focus({preventScroll:true});
+      slide.focus({preventScroll:true});
       // Preserve the exact grip point. A click outside the knob targets the track.
       const delta=pointer(e).x-x;
-      const offset=!knob.hidden && !button && Math.abs(delta)<=16 ? delta : 0;
-      gesture = {id:e.pointerId,button,unlock:button && pinned,offset};
+      const offset=!knob.hidden && Math.abs(delta)<=16 ? delta : 0;
+      gesture = {id:e.pointerId,offset};
       bar.setPointerCapture(e.pointerId);
       move(e);
     };
     bar.onpointermove = move;
     bar.onpointerleave = () => hover(-1);
     function finish() {
-      const {index:i,button,unlock,keyboard} = gesture;
+      const {index:i} = gesture;
       const ready=phase==='merged';
       cancel(false);
-      if (unlock) { setPinned(false); remember(); render(); }
-      else if (ready) commit(options.length-1,true);
-      else if (button || keyboard) tip('Hold until the white ball merges, then release');
+      if (ready) commit(options.length-1,true);
       else commit(i);
     }
     bar.onpointerup = e => {
@@ -796,17 +791,13 @@
       e.preventDefault();
       commit(Math.min(options.length-1,Math.max(0,next)));
     };
-    inf.onkeydown = e => {
-      if ((e.key!==' ' && e.key!=='Enter') || e.repeat || gesture || !editable()) return;
-      e.preventDefault();
+    // Click (mouse, touch, or Enter/Space on the focused button) toggles Persistent
+    // directly — no hold animation. Dragging the knob to ∞ keeps the animated flow.
+    inf.onclick = () => {
+      if (!editable() || gesture) return;
       if (pinned) { setPinned(false); remember(); render(); return; }
-      gesture = {keyboard:true,index:options.length-1,t:1};
-      startHold(); render();
+      commit(options.length-1, true);
     };
-    inf.onkeyup = e => {
-      if (gesture?.keyboard && (e.key===' ' || e.key==='Enter')) finish();
-    };
-    inf.onblur = () => {if (gesture?.keyboard) cancel();};
     card.onkeydown = e => {
       if (e.key==='Tab') card.classList.add('keyboard');
       e.stopPropagation();
