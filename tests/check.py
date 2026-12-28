@@ -120,10 +120,16 @@ try:
     time.sleep(.25)
     assert label()=='Ultra' and find('.chip-level').text=='Ultra'
     assert find('.inf').get_attribute('aria-pressed')=='false'
-    a=ActionChains(browser).move_to_element(find('.knob')).click_and_hold().move_to_element(find('.inf')).pause(.46)
+    # One W3C actions chain: press the knob, drag onto ∞, then slide 10px back
+    # inside the ∞ zone. The knob must follow the pointer (206) instead of
+    # snapping to the ∞ button centre (216).
+    a=ActionChains(browser).move_to_element(find('.knob')).click_and_hold().move_to_element(find('.inf')).pause(.2).move_by_offset(-10,0).pause(.35)
     a.perform()
     assert label()=='Persistent'
-    assert find('.hint').is_displayed() and js("return q('.bridge path').hasAttribute('d')")
+    assert find('.hint').is_displayed()
+    print('Testing knob follows the pointer inside the infinity zone')
+    assert abs(center()-206)<2.5, center()
+    assert js("return q('.bridge path').hasAttribute('d')")
     inf_col=js("return getComputedStyle(q('.inf')).color")
     inf_rgb=[int(v) for v in inf_col[4:-1].split(',')[:3]]
     assert inf_rgb[0]>140, inf_col
@@ -135,6 +141,7 @@ try:
     assert find('.chip-level').text=='Ultra' and find('.card').get_attribute('data-mode')=='merged'
     assert find('.model').is_displayed() and not find('.note').is_displayed()
     assert js("return getComputedStyle(q('.inf .ink')).opacity")=='0'
+    assert abs(center()-206)<2.5, center()
     shot('merged')
     ActionChains(browser).release().perform()
     ActionChains(browser).move_to_element(browser.find_element('css selector','h1')).perform()
