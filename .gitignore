@@ -1,0 +1,12 @@
+# Build artifacts
+*.tgz
+node_modules/
+__pycache__/
+
+# Local reference recording (screen capture used for pixel comparison)
+bandicam *.mp4
+*.mp4
+
+# OS / editor
+.DS_Store
+Thumbs.db
