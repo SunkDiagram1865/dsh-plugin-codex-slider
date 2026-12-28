@@ -6,31 +6,12 @@
 
 以下为真实模型 DeepSeek-V4.1-Flash 的界面截图。
 
-### 未开启闪电
-
-<table>
-  <tr>
-    <td align="center"><img src="assets/screenshots/off-1-light.png" width="260" alt="未开启闪电：轻度"><br><sub>轻度</sub></td>
-    <td align="center"><img src="assets/screenshots/off-2-high.png" width="260" alt="未开启闪电：高"><br><sub>高</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="assets/screenshots/off-3-ultra.png" width="260" alt="未开启闪电：Ultra"><br><sub>Ultra</sub></td>
-    <td align="center"><img src="assets/screenshots/off-4-persistent.png" width="260" alt="未开启闪电：Persistent"><br><sub>Persistent</sub></td>
-  </tr>
-</table>
-
-### 开启闪电
-
-<table>
-  <tr>
-    <td align="center"><img src="assets/screenshots/on-1-light.png" width="260" alt="开启闪电：轻度"><br><sub>轻度（底部标签带 ⚡）</sub></td>
-    <td align="center"><img src="assets/screenshots/on-2-high.png" width="260" alt="开启闪电：高"><br><sub>高（轨道出现星点）</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="assets/screenshots/on-3-ultra.png" width="260" alt="开启闪电：Ultra"><br><sub>Ultra</sub></td>
-    <td align="center"><img src="assets/screenshots/on-4-persistent.png" width="260" alt="开启闪电：Persistent"><br><sub>Persistent</sub></td>
-  </tr>
-</table>
+| 推理强度 | 未开启闪电 | 开启闪电 |
+| :---: | :---: | :---: |
+| **轻度** | ![未开启闪电 · 轻度](assets/screenshots/off-1-light.png) | ![开启闪电 · 轻度](assets/screenshots/on-1-light.png) |
+| **高** | ![未开启闪电 · 高](assets/screenshots/off-2-high.png) | ![开启闪电 · 高](assets/screenshots/on-2-high.png) |
+| **Ultra** | ![未开启闪电 · Ultra](assets/screenshots/off-3-ultra.png) | ![开启闪电 · Ultra](assets/screenshots/on-3-ultra.png) |
+| **Persistent** | ![未开启闪电 · Persistent](assets/screenshots/off-4-persistent.png) | ![开启闪电 · Persistent](assets/screenshots/on-4-persistent.png) |
 
 ## 下载与安装
 
