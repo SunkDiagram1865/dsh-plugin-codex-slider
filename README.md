@@ -1,6 +1,6 @@
 # Codex 推理滑条
 
-用于 DeepSeek Harness 的输入框模型选择器。直接双击 `preview.html` 可以在浏览器里试用。预览页面中的 GPT-6.3 Astra 和其他示例均为模拟数据。
+用于 DeepSeek Harness 的输入框模型选择器。界面自动跟随 Harness 的亮色 / 暗色主题。直接双击 `preview.html` 可以在浏览器里试用（右上角按钮可切换亮色 / 暗色预览）。预览页面中的 GPT-6.3 Astra 和其他示例均为模拟数据。
 
 ## 界面预览
 
@@ -18,7 +18,7 @@
 ### 下载
 
 - **方式一（推荐）**：打开仓库主页，点击绿色 **Code** 按钮 → **Download ZIP**，下载后解压。
-- **方式二**：到 [Releases](https://github.com/SunkDiagram1865/dsh-plugin-codex-slider/releases/latest) 下载 `dsh-plugin-codex-slider-1.2.8.tgz`，解压后得到 `package` 文件夹。
+- **方式二**：到 [Releases](https://github.com/SunkDiagram1865/dsh-plugin-codex-slider/releases/latest) 下载最新版本附件（如 `dsh-plugin-codex-slider-1.2.9.tgz`），解压后得到 `package` 文件夹。
 
 解压后的文件夹里应能直接看到 `package.json`、`cordis.patch.yml`、`client.js`、`index.js`。请把它放在一个固定位置（安装期间不要移动或删除）。
 
@@ -53,6 +53,7 @@
 - Persistent 生效后，「使用额度消耗更快」替换模型名显示约 2 秒（仍是两行高度），随后自动收起回「GPT-6.3 Astra ›」。若在已锁定时切换模型，提醒会再次短暂出现。
 - 深紫星轨的底色、流动高光与星点密度按录屏逐帧取色校准。普通档位与 Ultra 下星点**只从右向左飘移**（右端淡入、左端淡出后循环）；**Persistent 模式下所有星点改为绕轨道中心沿扁椭圆轨道顺时针公转**，各有不同的半径相位与闪烁节奏。开启闪电后动画明显提速：飘移时长乘 0.28（普通状态约 3.6 倍速），公转角速度变为 6 倍（约 2.7 秒一圈）。系统开启减少动态效果后，关闭粒子运动和弹性过渡。
 - 模型只提供一档或没有可调档位时，会显示相应提示。未指定默认值的模型初始显示「默认」，选定档位后显示旋钮。
+- 主题：通过 Harness 客户端主题服务读取当前 `colorScheme` 并监听 `theme/change`。暗色主题保持原始深色外观；亮色主题下卡片、气泡、模型列表、滑条底轨与文字切换为浅色配色（表面与文字取 `--dsw-alias-bg-layer-*` / `--dsw-alias-label-*` 等主题 token），蓝紫渐变轨道、星点与白球动效保持彩色。
 - Persistent 在**本会话通过此滑条切换模型**时沿用新模型的最高可调档，可能增加用量。切到没有可调档的模型时自动解锁。它不会创建后台任务、自动续跑或绕过额度限制。使用其他入口更改强度可能会解锁。
 - 闪电与锁定偏好按会话保存在本机浏览器存储中。插件仅通过 Harness 的模型目录服务加载和选择模型，无需额外密钥。
 - 插件占用 `conversation.input.model`，优先级为 -2。启用时会替换默认选择器和优先级 -1 的旧版选择器。原菜单里的专属扩展项（例如团队开关和徽章）未移植。停用后可恢复原入口，已选模型及档位由会话保留。

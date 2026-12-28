@@ -31,6 +31,16 @@ try:
     shot('ordinary')
     print(label())
     assert label()=='极高'
+    print('Testing light theme following the host')
+    js("window.setPreviewTheme('light')"); time.sleep(.35)
+    assert js("return document.getElementById('demo').getAttribute('data-theme')")=='light'
+    assert 'rgb(255, 255, 255)' in js("return getComputedStyle(document.getElementById('demo').shadowRoot.querySelector('.card')).backgroundImage")
+    assert js("return getComputedStyle(document.getElementById('demo').shadowRoot.querySelector('.card')).color")=='rgb(15, 17, 21)'
+    assert js("return getComputedStyle(document.getElementById('demo').shadowRoot.querySelector('.level')).color")=='rgb(28, 111, 232)'
+    shot('light')
+    js("window.setPreviewTheme('dark')"); time.sleep(.35)
+    assert js("return document.getElementById('demo').getAttribute('data-theme')")=='dark'
+    assert 'rgb(40, 42, 45)' in js("return getComputedStyle(document.getElementById('demo').shadowRoot.querySelector('.card')).backgroundImage")
     print('Testing tooltips: chip shortcut keycap, bolt, no reset tooltip')
     find('.chip').click()
     time.sleep(.2)

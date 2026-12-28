@@ -140,7 +140,52 @@
     .row small{flex:none;color:#aaa;font-size:11px}
     .row[aria-current=true]{background:#338efa1c;color:#94caff}
     .row[aria-current=true] small{color:inherit}
-    @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.sky i{opacity:.64}[data-mode=hold] .level{background:none;color:#bd90ff}[data-mode=hold] .inf{color:#54258c}}
+    /* Light theme. The host sets data-theme="light" from the Harness theme
+       service (theme/change); surfaces and text follow the --dsw-alias-* tokens
+       with sensible fallbacks for the offline preview. Dark stays as designed. */
+    :host([data-theme=light]){
+      --lt-card-1:var(--dsw-alias-bg-layer-1,#ffffff);
+      --lt-card-2:var(--dsw-alias-bg-layer-2,#f5f6f8);
+      --lt-fg:var(--dsw-alias-label-primary,#0f1115);
+      --lt-fg2:var(--dsw-alias-label-secondary,#61666b);
+      --lt-line:var(--dsw-alias-border-l1,#00000012);
+      --lt-hover:#0f11150f;
+      --lt-rail:#e7e9ee;
+      --lt-tick:#0f11153d;
+      --lt-blue:#1c6fe8;
+      --lt-violet:#7c3aed;
+      --lt-muted:#747a85;
+    }
+    :host([data-theme=light]) .chip,:host([data-theme=light]) .card{color:var(--lt-fg)}
+    :host([data-theme=light]) .chip:hover,:host([data-theme=light]) .chip[aria-expanded=true]{background:var(--lt-hover)}
+    :host([data-theme=light]) .chip-level{color:var(--lt-fg2)}
+    :host([data-theme=light]) .chip[data-mode=ultra] .chip-level{color:var(--lt-violet)}
+    :host([data-theme=light]) .chip[data-mode=pinned] .chip-level{color:#6d3fd1}
+    :host([data-theme=light]) .card{border-color:var(--lt-line);background:linear-gradient(180deg,var(--lt-card-1),var(--lt-card-2));box-shadow:0 12px 28px -12px #0f11153d,0 2px 8px -4px #0f111526;scrollbar-color:#b9bec8 transparent}
+    :host([data-theme=light]) .card[data-mode=ultra]{--accent:#7c3aed;--title:#7c3aed}
+    :host([data-theme=light]) .card[data-mode=pinned],:host([data-theme=light]) .card[data-mode=merged],:host([data-theme=light]) .card[data-mode=hold]{--accent:#7c3aed;--title:#6d3fd1}
+    :host([data-theme=light]) .corner{color:#5c626d}
+    :host([data-theme=light]) .corner:hover,:host([data-theme=light]) .back:hover,:host([data-theme=light]) .heading:hover:not(:disabled),:host([data-theme=light]) .row:hover,:host([data-theme=light]) .retry:hover{background:var(--lt-hover);color:var(--lt-fg)}
+    :host([data-theme=light]) .bolt[aria-pressed=true]:hover{color:#2f7df6}
+    :host([data-theme=light]) .level{color:var(--title,var(--lt-blue))}
+    :host([data-theme=light]) .model{color:var(--lt-fg2)}
+    :host([data-theme=light]) .model svg{color:#8a909a}
+    :host([data-theme=light]) .note{color:#6d737d}
+    :host([data-theme=light]) .hint{color:var(--lt-fg2)}
+    :host([data-theme=light]) [data-mode=hold] .level{background:linear-gradient(90deg,#7c3aed 0 50%,#bfc4cd 50% 100%) 100% 0/200% 100%;background-clip:text;color:transparent}
+    :host([data-theme=light]) .rail{background:var(--lt-rail);box-shadow:inset 0 0 0 1px #0f11150a}
+    :host([data-theme=light]) .ticks i{background:var(--lt-tick)}
+    :host([data-theme=light]) .knob,:host([data-theme=light]) .inf{box-shadow:0 1px 3px #0f111533,inset 0 0 0 1px #0f111512}
+    :host([data-theme=light]) .bubble{background:var(--dsw-alias-bg-layer-1,#ffffff);color:var(--lt-fg);border-color:var(--dsw-alias-border-l2,#0000001a);box-shadow:0 8px 22px -8px #0f111540}
+    :host([data-theme=light]) .bubble .kbd{background:#0f111510}
+    :host([data-theme=light]) .empty,:host([data-theme=light]) .msg{color:var(--lt-muted)}
+    :host([data-theme=light]) .msg{color:#c62828}
+    :host([data-theme=light]) .retry{color:var(--lt-blue)}
+    :host([data-theme=light]) .head input{background:#0f11150a}
+    :host([data-theme=light]) .list{scrollbar-color:#b9bec8 transparent}
+    :host([data-theme=light]) .group,:host([data-theme=light]) .row small{color:var(--lt-muted)}
+    :host([data-theme=light]) .row[aria-current=true]{background:#1c6fe814;color:#1a5fd0}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.sky i{opacity:.64}[data-mode=hold] .level{background:none;color:#bd90ff}[data-mode=hold] .inf{color:#54258c}:host([data-theme=light]) [data-mode=hold] .level{color:#7c3aed}}
   `;
 
   const paths = {
@@ -186,10 +231,18 @@
     </div>
     <div class="bubble" role="tooltip" popover="manual" hidden></div>`;
 
-  function mount(container, sessionId, directory, initialLock = false) {
+  function mount(container, sessionId, directory, initialLock = false, themeSource = null) {
     const doc = container.ownerDocument, win = doc.defaultView;
     const root = container.shadowRoot || container.attachShadow({mode:'open'});
     root.innerHTML = template;
+    // data-theme mirrors the host color scheme ("light" or "dark") on the shadow
+    // host so the :host([data-theme=light]) palette can take over.
+    const applyTheme = () => {
+      const mode = themeSource && themeSource.get() === 'light' ? 'light' : 'dark';
+      if (container.getAttribute('data-theme') !== mode) container.setAttribute('data-theme', mode);
+    };
+    applyTheme();
+    const unsubscribeTheme = themeSource && typeof themeSource.subscribe === 'function' ? themeSource.subscribe(applyTheme) : null;
     const $ = s => root.querySelector(s);
     const card = $('.card'), chip = $('.chip'), bar = $('.bar'), slide = $('.slide');
     const inf = $('.inf'), input = $('input'), list = $('.list');
@@ -795,6 +848,8 @@
         if (frame) win.cancelAnimationFrame(frame);
         if (orbitFrame) win.cancelAnimationFrame(orbitFrame);
         orbitFrame = 0; orbitOn = false;
+        if (unsubscribeTheme) unsubscribeTheme();
+        container.removeAttribute('data-theme');
         resize.disconnect(); unsubscribe(); abort.abort(); root.replaceChildren();
       }
     };
@@ -809,12 +864,12 @@
     id: ID,
     factory(require) {
       const React = require('react');
-      function Slider({sessionId, controller, available, locked}) {
+      function Slider({sessionId, controller, available, locked, theme}) {
         const element = React.useRef(null);
         const view = React.useRef(null);
         React.useLayoutEffect(() => {
           if (!available) return;
-          view.current = mount(element.current, sessionId, controller, locked);
+          view.current = mount(element.current, sessionId, controller, locked, theme);
           return () => {view.current.destroy(); view.current=null;};
         }, [sessionId, controller, available]);
         React.useLayoutEffect(() => {view.current?.setLocked(locked);}, [locked]);
@@ -822,8 +877,28 @@
       }
       const slot = 'conversation.input.model';
       return {
-        inject:['slots','modelDirectories','sessions','remote','remote.session','remote.models','remote.subagents'],
+        inject:['slots','modelDirectories','sessions','theme','remote','remote.session','remote.models','remote.subagents'],
         apply(ctx) {
+          // Follow the Harness theme: light/dark comes from the client theme service
+          // (theme/change carries the resolved ThemeSnapshot.active.colorScheme).
+          const theme = (() => {
+            let scheme = 'dark';
+            const subs = new Set();
+            const read = snapshot => snapshot?.active?.colorScheme === 'light' ? 'light' : 'dark';
+            try { scheme = read(ctx.theme?.getTheme?.()); } catch {}
+            try {
+              ctx.on?.('theme/change', snapshot => {
+                const next = read(snapshot);
+                if (next === scheme) return;
+                scheme = next;
+                for (const fn of subs) { try { fn(); } catch {} }
+              });
+            } catch {}
+            return {
+              get: () => scheme,
+              subscribe(fn) { subs.add(fn); return () => subs.delete(fn); }
+            };
+          })();
           // The default seat owns the children. A distinct rank also lets v1.1.5 of
           // dsh-codex-model-effort-selector remain installed at priority -1.
           ctx.slots.inject(slot, () => ctx.slots.register({
@@ -831,7 +906,7 @@
             inject(sessionId) {
               const address = ctx.sessions.subagentAddress(sessionId);
               const available = address === undefined || address?.mode === 'continuable';
-              return {sessionId, available, controller:available ? ctx.modelDirectories.directoryFor(sessionId) : null};
+              return {sessionId, available, controller:available ? ctx.modelDirectories.directoryFor(sessionId) : null, theme};
             }
           }, Slider));
         }

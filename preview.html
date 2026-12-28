@@ -2,19 +2,26 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
 <title>Codex 推理滑条 · 离线预览</title>
 <style>
   *{box-sizing:border-box}body{margin:0;background:#202123;color:#f4f4f5;font:14px/1.65 "Segoe UI","Microsoft YaHei UI",sans-serif}
   main{width:min(430px,calc(100% - 36px));margin:auto;min-height:100svh;display:grid;align-content:center;padding:38px 0;gap:20px}
-  header{display:flex;align-items:center;gap:10px}header img{width:36px}h1{margin:0;font-size:18px;font-weight:600}small{margin-left:auto;color:#a7aaae}
+  header{display:flex;align-items:center;gap:10px}header img{width:36px}h1{margin:0;font-size:18px;font-weight:600}small{color:#a7aaae}
+  #theme{margin-left:auto;font:inherit;font-size:12px;line-height:1;padding:7px 12px;border-radius:999px;border:1px solid #ffffff26;background:#ffffff12;color:#f4f4f5;cursor:default}
   section{position:relative;display:flex;align-items:flex-end;justify-content:center;height:244px;border-radius:24px;background:#343537;border:1px solid #ffffff0a;padding:0 12px 29px}
   #anchor{width:min(254px,100%);display:flex;justify-content:flex-end}
   p{margin:0;color:#b2b3ba;font-size:13px}strong{color:#e4e5e8;font-weight:500}
   footer{display:grid;gap:5px;padding:0 3px}
+  body[data-theme=light]{background:#f3f4f7;color:#191c22}
+  body[data-theme=light] #theme{border-color:#0f11151f;background:#0f11150a;color:#191c22}
+  body[data-theme=light] small{color:#6a707b}
+  body[data-theme=light] section{background:#e9ebf0;border-color:#0000000d}
+  body[data-theme=light] p{color:#565c66}
+  body[data-theme=light] strong{color:#1b1e24}
 </style>
 <main>
-  <header><img src="./icon.svg" alt=""><h1>推理强度</h1><small>离线预览</small></header>
+  <header><img src="./icon.svg" alt=""><h1>推理强度</h1><button id="theme" type="button" aria-label="切换亮色/暗色">亮色模式</button><small>离线预览</small></header>
   <section><div id="anchor"><span id="demo"></span></div></section>
   <footer>
     <p><strong>拖动白色圆点</strong> 调整档位，点击模型名切换示例。</p>
@@ -45,8 +52,23 @@
       return {ok:true};
     }
   };
+  // Mirrors the Harness theme service for the offline page: get() / subscribe().
+  const themeListeners = new Set();
+  let themeMode = 'dark';
+  const previewTheme = {
+    get: () => themeMode,
+    subscribe(fn){ themeListeners.add(fn); return () => themeListeners.delete(fn); }
+  };
+  window.setPreviewTheme = mode => {
+    themeMode = mode === 'light' ? 'light' : 'dark';
+    document.body.dataset.theme = themeMode;
+    document.getElementById('theme').textContent = themeMode === 'light' ? '暗色模式' : '亮色模式';
+    for (const fn of themeListeners) fn();
+  };
+  document.body.dataset.theme = 'dark';
+  document.getElementById('theme').onclick = () => setPreviewTheme(themeMode === 'light' ? 'dark' : 'light');
   function startSliderPreview(mount){
-    const preview=mount(document.getElementById('demo'),'offline-example',directory);
+    const preview=mount(document.getElementById('demo'),'offline-example',directory,false,previewTheme);
     preview.show();
   }
 </script>
