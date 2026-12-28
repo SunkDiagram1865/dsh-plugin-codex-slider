@@ -37,11 +37,7 @@
 - 闪电与锁定偏好按会话保存在本机浏览器存储中。插件仅通过 Harness 的模型目录服务加载和选择模型，无需额外密钥。
 - 插件占用 `conversation.input.model`，优先级为 -2。启用时会替换默认选择器和优先级 -1 的旧版选择器。原菜单里的专属扩展项（例如团队开关和徽章）未移植。停用后可恢复原入口，已选模型及档位由会话保留。
 
-## 开发与测试
-
-`client.js` 包含滑条视图与 Harness 注册代码。`index.js` 是主机入口。修改后不需要编译。用 `npm pack --ignore-scripts` 生成安装包。
-
-版本记录：
+## 版本记录
 
 - 1.0.0 首个可用版本。
 - 1.1.0 第一档改为「轻度」；拖动保留抓取位置并连续跟随；Ultra 提醒常驻；拖向 ∞ 时先保持 Ultra 再进入 Persistent；松手才提交锁定。
@@ -54,5 +50,3 @@
 - 1.2.6 按住 ∞ 的充能阶段：∞ 图标底色变淡（`#d0d0d4`），叠加的第二条紫色描边以 `stroke-dashoffset 1→0` 在 1 秒内沿 ∞ 字形描出；合并后整个 ∞ 保持深紫 `#54258c`。
 - 1.2.7 Persistent 公转方向由逆时针改为顺时针（`orbitPhase` 改为递增），角速度与闪电 3 倍加速不变。
 - 1.2.8 闪电模式再提速：星点飘移时长系数 0.58 → 0.28（约 2 倍于 1.2.5 的闪电速度），Persistent 公转闪电倍率 3 → 6（普通约 16 秒一圈，闪电约 2.7 秒一圈）。
-
-源目录中的 `python tests/check.py` 使用 Selenium、Chrome 和匹配的 ChromeDriver 测试预览。可以设置 `CHROMEDRIVER` 指定驱动路径。若能找到本机 Harness 组件，还会使用其 React、SlotCore 和 ModelDirectory 执行隔离测试。可设置 `DSH_PACKAGES` 指向安装目录下的 `resources/app/dsh/node_modules/@deepseek-ai`。测试用模拟会话和模型服务，不访问实际账户。
