@@ -10,3 +10,7 @@ bandicam *.mp4
 # OS / editor
 .DS_Store
 Thumbs.db
+
+# Local preview capture artifacts (copies live in assets/preview/)
+tests/preview-shots/
+tests/preview-matrix.png

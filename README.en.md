@@ -6,14 +6,31 @@ A model selector for the input box of DeepSeek Harness. The interface automatica
 
 ## Preview
 
-The screenshots below use the real model DeepSeek-V4.1-Flash.
+The screenshots below come from `preview.html` (example model GPT-6.3 Astra, mock data) and cover every effort level × lightning on/off × dark / light theme. See [overview.png](assets/preview/overview.png) for the full matrix.
+
+**Dark theme**
 
 | Reasoning effort | Lightning off | Lightning on |
 | :---: | :---: | :---: |
-| **Light** | ![Lightning off · Light](assets/screenshots/off-1-light.png) | ![Lightning on · Light](assets/screenshots/on-1-light.png) |
-| **High** | ![Lightning off · High](assets/screenshots/off-2-high.png) | ![Lightning on · High](assets/screenshots/on-2-high.png) |
-| **Ultra** | ![Lightning off · Ultra](assets/screenshots/off-3-ultra.png) | ![Lightning on · Ultra](assets/screenshots/on-3-ultra.png) |
-| **Persistent** | ![Lightning off · Persistent](assets/screenshots/off-4-persistent.png) | ![Lightning on · Persistent](assets/screenshots/on-4-persistent.png) |
+| **Light** | ![Dark · Lightning off · Light](assets/preview/dark-off-1-light.png) | ![Dark · Lightning on · Light](assets/preview/dark-on-1-light.png) |
+| **Medium** | ![Dark · Lightning off · Medium](assets/preview/dark-off-2-medium.png) | ![Dark · Lightning on · Medium](assets/preview/dark-on-2-medium.png) |
+| **High** | ![Dark · Lightning off · High](assets/preview/dark-off-3-high.png) | ![Dark · Lightning on · High](assets/preview/dark-on-3-high.png) |
+| **Extra High** | ![Dark · Lightning off · Extra High](assets/preview/dark-off-4-extra-high.png) | ![Dark · Lightning on · Extra High](assets/preview/dark-on-4-extra-high.png) |
+| **Max** | ![Dark · Lightning off · Max](assets/preview/dark-off-5-max.png) | ![Dark · Lightning on · Max](assets/preview/dark-on-5-max.png) |
+| **Ultra** | ![Dark · Lightning off · Ultra](assets/preview/dark-off-6-ultra.png) | ![Dark · Lightning on · Ultra](assets/preview/dark-on-6-ultra.png) |
+| **Persistent** | ![Dark · Lightning off · Persistent](assets/preview/dark-off-7-persistent.png) | ![Dark · Lightning on · Persistent](assets/preview/dark-on-7-persistent.png) |
+
+**Light theme**
+
+| Reasoning effort | Lightning off | Lightning on |
+| :---: | :---: | :---: |
+| **Light** | ![Light · Lightning off · Light](assets/preview/light-off-1-light.png) | ![Light · Lightning on · Light](assets/preview/light-on-1-light.png) |
+| **Medium** | ![Light · Lightning off · Medium](assets/preview/light-off-2-medium.png) | ![Light · Lightning on · Medium](assets/preview/light-on-2-medium.png) |
+| **High** | ![Light · Lightning off · High](assets/preview/light-off-3-high.png) | ![Light · Lightning on · High](assets/preview/light-on-3-high.png) |
+| **Extra High** | ![Light · Lightning off · Extra High](assets/preview/light-off-4-extra-high.png) | ![Light · Lightning on · Extra High](assets/preview/light-on-4-extra-high.png) |
+| **Max** | ![Light · Lightning off · Max](assets/preview/light-off-5-max.png) | ![Light · Lightning on · Max](assets/preview/light-on-5-max.png) |
+| **Ultra** | ![Light · Lightning off · Ultra](assets/preview/light-off-6-ultra.png) | ![Light · Lightning on · Ultra](assets/preview/light-on-6-ultra.png) |
+| **Persistent** | ![Light · Lightning off · Persistent](assets/preview/light-off-7-persistent.png) | ![Light · Lightning on · Persistent](assets/preview/light-on-7-persistent.png) |
 
 ## Download and install
 

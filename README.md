@@ -6,14 +6,31 @@
 
 ## 界面预览
 
-以下为真实模型 DeepSeek-V4.1-Flash 的界面截图。
+以下截图来自 `preview.html`（示例模型 GPT-6.3 Astra，模拟数据），覆盖每个档位 × 闪电开关 × 暗色 / 亮色主题。总览大图见 [overview.png](assets/preview/overview.png)。
 
-| 推理强度 | 未开启闪电 | 开启闪电 |
+**暗色主题**
+
+| 推理强度 | 闪电关闭 | 闪电开启 |
 | :---: | :---: | :---: |
-| **轻度** | ![未开启闪电 · 轻度](assets/screenshots/off-1-light.png) | ![开启闪电 · 轻度](assets/screenshots/on-1-light.png) |
-| **高** | ![未开启闪电 · 高](assets/screenshots/off-2-high.png) | ![开启闪电 · 高](assets/screenshots/on-2-high.png) |
-| **Ultra** | ![未开启闪电 · Ultra](assets/screenshots/off-3-ultra.png) | ![开启闪电 · Ultra](assets/screenshots/on-3-ultra.png) |
-| **Persistent** | ![未开启闪电 · Persistent](assets/screenshots/off-4-persistent.png) | ![开启闪电 · Persistent](assets/screenshots/on-4-persistent.png) |
+| **Light** | ![暗色 · 闪电关闭 · Light](assets/preview/dark-off-1-light.png) | ![暗色 · 闪电开启 · Light](assets/preview/dark-on-1-light.png) |
+| **Medium** | ![暗色 · 闪电关闭 · Medium](assets/preview/dark-off-2-medium.png) | ![暗色 · 闪电开启 · Medium](assets/preview/dark-on-2-medium.png) |
+| **High** | ![暗色 · 闪电关闭 · High](assets/preview/dark-off-3-high.png) | ![暗色 · 闪电开启 · High](assets/preview/dark-on-3-high.png) |
+| **Extra High** | ![暗色 · 闪电关闭 · Extra High](assets/preview/dark-off-4-extra-high.png) | ![暗色 · 闪电开启 · Extra High](assets/preview/dark-on-4-extra-high.png) |
+| **Max** | ![暗色 · 闪电关闭 · Max](assets/preview/dark-off-5-max.png) | ![暗色 · 闪电开启 · Max](assets/preview/dark-on-5-max.png) |
+| **Ultra** | ![暗色 · 闪电关闭 · Ultra](assets/preview/dark-off-6-ultra.png) | ![暗色 · 闪电开启 · Ultra](assets/preview/dark-on-6-ultra.png) |
+| **Persistent** | ![暗色 · 闪电关闭 · Persistent](assets/preview/dark-off-7-persistent.png) | ![暗色 · 闪电开启 · Persistent](assets/preview/dark-on-7-persistent.png) |
+
+**亮色主题**
+
+| 推理强度 | 闪电关闭 | 闪电开启 |
+| :---: | :---: | :---: |
+| **Light** | ![亮色 · 闪电关闭 · Light](assets/preview/light-off-1-light.png) | ![亮色 · 闪电开启 · Light](assets/preview/light-on-1-light.png) |
+| **Medium** | ![亮色 · 闪电关闭 · Medium](assets/preview/light-off-2-medium.png) | ![亮色 · 闪电开启 · Medium](assets/preview/light-on-2-medium.png) |
+| **High** | ![亮色 · 闪电关闭 · High](assets/preview/light-off-3-high.png) | ![亮色 · 闪电开启 · High](assets/preview/light-on-3-high.png) |
+| **Extra High** | ![亮色 · 闪电关闭 · Extra High](assets/preview/light-off-4-extra-high.png) | ![亮色 · 闪电开启 · Extra High](assets/preview/light-on-4-extra-high.png) |
+| **Max** | ![亮色 · 闪电关闭 · Max](assets/preview/light-off-5-max.png) | ![亮色 · 闪电开启 · Max](assets/preview/light-on-5-max.png) |
+| **Ultra** | ![亮色 · 闪电关闭 · Ultra](assets/preview/light-off-6-ultra.png) | ![亮色 · 闪电开启 · Ultra](assets/preview/light-on-6-ultra.png) |
+| **Persistent** | ![亮色 · 闪电关闭 · Persistent](assets/preview/light-off-7-persistent.png) | ![亮色 · 闪电开启 · Persistent](assets/preview/light-on-7-persistent.png) |
 
 ## 下载与安装
 
