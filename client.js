@@ -55,7 +55,9 @@
     .corner{width:28px;height:28px;color:#9a9c9f;position:absolute;top:5px;border-radius:9px}
     .corner:hover,.back:hover,.heading:hover:not(:disabled),.row:hover,.retry:hover{background:#ffffff13;color:white}
     .bolt{left:2px}
-    .bolt[aria-pressed=true]:hover{color:#6ea8ff}
+    /* Lightning: blue whenever it is on; hover only tints the button background. */
+    .bolt:hover{color:#9a9c9f}
+    .bolt[aria-pressed=true],.bolt[aria-pressed=true]:hover{color:#6ea8ff}
     .reset{right:5px}
     .heading{display:flex;flex-direction:column;min-width:96px;max-width:calc(100% - 52px);border-radius:6px;transition:background .13s}
     .heading:disabled{opacity:1}
@@ -165,7 +167,8 @@
     :host([data-theme=light]) .card[data-mode=pinned],:host([data-theme=light]) .card[data-mode=merged],:host([data-theme=light]) .card[data-mode=hold]{--accent:#7c3aed;--title:#6d3fd1}
     :host([data-theme=light]) .corner{color:#5c626d}
     :host([data-theme=light]) .corner:hover,:host([data-theme=light]) .back:hover,:host([data-theme=light]) .heading:hover:not(:disabled),:host([data-theme=light]) .row:hover,:host([data-theme=light]) .retry:hover{background:var(--lt-hover);color:var(--lt-fg)}
-    :host([data-theme=light]) .bolt[aria-pressed=true]:hover{color:#2f7df6}
+    :host([data-theme=light]) .bolt:hover{color:#5c626d}
+    :host([data-theme=light]) .bolt[aria-pressed=true],:host([data-theme=light]) .bolt[aria-pressed=true]:hover{color:#2f7df6}
     :host([data-theme=light]) .level{color:var(--title,var(--lt-blue))}
     :host([data-theme=light]) .model{color:var(--lt-fg2)}
     :host([data-theme=light]) .model svg{color:#8a909a}

@@ -85,7 +85,17 @@ try:
     assert abs(center()-46.6)<.4
     find('.reset').click()
     time.sleep(.35)
+    # Lightning button: gray when off, blue when on (also when not hovered);
+    # hover only changes the button background.
+    ActionChains(browser).move_to_element(find('.bolt')).pause(.25).perform()
+    assert js("return getComputedStyle(q('.bolt')).color")=='rgb(154, 156, 159)'
+    assert js("return getComputedStyle(q('.bolt')).backgroundColor")!='rgba(0, 0, 0, 0)'
     find('.bolt').click()
+    time.sleep(.15)
+    assert js("return getComputedStyle(q('.bolt')).color")=='rgb(110, 168, 255)'
+    ActionChains(browser).move_to_element(browser.find_element('css selector','h1')).pause(.15).perform()
+    assert js("return getComputedStyle(q('.bolt')).color")=='rgb(110, 168, 255)'
+    assert js("return getComputedStyle(q('.bolt')).backgroundColor")=='rgba(0, 0, 0, 0)'
     shot('spark')
     dxs=js("return Array.from(q('.sky').children).map(d=>parseFloat(d.style.getPropertyValue('--dx')))")
     assert len(dxs)==28 and all(d>0 for d in dxs)

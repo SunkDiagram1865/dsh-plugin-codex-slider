@@ -37,7 +37,7 @@
 ### 下载
 
 - **方式一（推荐）**：打开仓库主页，点击绿色 **Code** 按钮 → **Download ZIP**，下载后解压。
-- **方式二**：到 [Releases](https://github.com/SunkDiagram1865/dsh-plugin-codex-slider/releases/latest) 下载最新版本附件（如 `dsh-plugin-codex-slider-1.2.13.tgz`），解压后得到 `package` 文件夹。
+- **方式二**：到 [Releases](https://github.com/SunkDiagram1865/dsh-plugin-codex-slider/releases/latest) 下载最新版本附件（如 `dsh-plugin-codex-slider-1.2.14.tgz`），解压后得到 `package` 文件夹。
 
 解压后的文件夹里应能直接看到 `package.json`、`cordis.patch.yml`、`client.js`、`index.js`。请把它放在一个固定位置（安装期间不要移动或删除）。
 
@@ -56,7 +56,7 @@
 | --- | --- |
 | 拖动或点击滑条 | 白球跟随指针并保留按住时的抓取位置，标题实时预览最近档位，松手才吸附刻度并向当前会话提交。方向键逐档移动，Home / End 直达两端。 |
 | 点击上方模型名 | 按名称、标识或提供方搜索。按 Esc 返回，再按一次关闭。 |
-| 点击闪电 | 切换星光动画和底部标签里的 ⚡ 标记。闪电只在悬停时变蓝，平时保持灰色；悬停提示为 “1.5x speed / More usage”（两行）。不会申请加速服务或改变请求参数。 |
+| 点击闪电 | 切换星光动画和底部标签里的 ⚡ 标记。开启时闪电图标为蓝色，关闭时为灰色；鼠标悬停只改变按钮底色，不改变图标颜色；悬停提示为 “1.5x speed / More usage”（两行）。不会申请加速服务或改变请求参数。 |
 | 点击 ∞ | 直接启用 Persistent，立即切至最高可调档，不播放合并/充能动画。聚焦 ∞ 后按空格或回车等同点击。 |
 | 拖动白球到 ∞ 并继续按住约 1.3 秒 | 只有从滑条/白球开始的拖动才会触发动画：等白球合并、轨道变深紫后松手，启用 Persistent，切至最高可调档。提前松开不会锁定，拖动中按 Esc 可取消。 |
 | 轻点已启用的 ∞ | 解除锁定，保留当前档位。直接拖到其他档位也会解除锁定。 |
