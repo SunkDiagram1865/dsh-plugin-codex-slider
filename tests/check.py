@@ -160,13 +160,13 @@ try:
     assert not find('.note').is_displayed() and find('.model').is_displayed()
     find('.heading').click()
     assert js("return getComputedStyle(q('input')).cursor")=='default'
-    # Selected model row carries a clearly visible blue highlight (dark / light).
-    sel_bg="const r=[...q('.list').querySelectorAll('.row')].find(x=>x.getAttribute('aria-current')==='true');const cs=getComputedStyle(r);return [parseFloat(cs.backgroundColor.split(',')[3]), cs.color]"
-    dark_row=js(sel_bg)
-    assert dark_row[0]>0.2 and dark_row[1]=='rgb(148, 202, 255)', dark_row
+    # Selected model row has no blue highlight; it is marked by a ✓ only.
+    sel_info="const r=[...q('.list').querySelectorAll('.row')].find(x=>x.getAttribute('aria-current')==='true');const cs=getComputedStyle(r);return [cs.backgroundColor, cs.color, r.textContent.includes('✓')]"
+    dark_row=js(sel_info)
+    assert dark_row[0]=='rgba(0, 0, 0, 0)' and dark_row[1]=='rgb(245, 245, 246)' and dark_row[2], dark_row
     js("window.setPreviewTheme('light')"); time.sleep(.35)
-    light_row=js(sel_bg)
-    assert light_row[0]>0.1 and light_row[1]=='rgb(26, 95, 208)', light_row
+    light_row=js(sel_info)
+    assert light_row[0]=='rgba(0, 0, 0, 0)' and light_row[1]=='rgb(15, 17, 21)' and light_row[2], light_row
     js("window.setPreviewTheme('dark')"); time.sleep(.35)
     find('input').send_keys('DeepSeek',Keys.ENTER)
     assert label()=='Persistent' and js('return state.current.reasoningEffort')=='max'

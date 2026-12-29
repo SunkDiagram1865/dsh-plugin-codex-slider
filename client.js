@@ -139,8 +139,6 @@
     .group{padding:8px 7px 4px;color:#aaa;font-weight:600;font-size:11px}
     .row{width:100%;border-radius:8px;justify-content:space-between;height:31px;gap:7px;padding:0 8px}
     .row small{flex:none;color:#aaa;font-size:11px}
-    .row[aria-current=true]{background:#338efa47;color:#94caff}
-    .row[aria-current=true] small{color:inherit}
     /* Light theme. The host sets data-theme="light" from the Harness theme
        service (theme/change); surfaces and text follow the --dsw-alias-* tokens
        with sensible fallbacks for the offline preview. Dark stays as designed. */
@@ -186,7 +184,6 @@
     :host([data-theme=light]) .head input{background:#0f11150a}
     :host([data-theme=light]) .list{scrollbar-color:#b9bec8 transparent}
     :host([data-theme=light]) .group,:host([data-theme=light]) .row small{color:var(--lt-muted)}
-    :host([data-theme=light]) .row[aria-current=true]{background:#1c6fe824;color:#1a5fd0}
     @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.sky i{opacity:.64}[data-mode=hold] .level{background:none;color:#bd90ff}[data-mode=hold] .inf{color:#54258c}:host([data-theme=light]) [data-mode=hold] .level{color:#7c3aed}}
   `;
 
