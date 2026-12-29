@@ -381,13 +381,9 @@
       } else motion=win.requestAnimationFrame(animate);
       drawKnob();
     }
-    function positionKnob(progress,joined=false) {
+    function positionKnob(progress,merged) {
       width=bar.offsetWidth;
-      // While a drag is inside the ∞ zone the knob keeps following the pointer
-      // instead of snapping to the ∞ button. Only a settled Persistent state
-      // (no gesture) parks the knob on the ∞ centre.
-      const follow=gesture && gesture.follow!=null ? gesture.follow : null;
-      goal=follow!=null ? Math.min(width-14,Math.max(13,follow)) : joined ? width-14 : coordinate(progress);
+      goal=merged ? width-14 : phase ? width-34 : coordinate(progress);
       if (x===undefined || reduced.matches) {
         x=goal; zoom=1; velocity=zoomSpeed=0;
         drawKnob();
@@ -742,18 +738,15 @@
       if (gesture.id!==e.pointerId) return;
       const {x:at,y}=pointer(e);
       const nearInfinity=at>=width-(phase?37:32) && Math.abs(y-14)<=33;
-      const t=clamp((at-gesture.offset-13)/Math.max(1,width-62));
+      const t=nearInfinity?1:clamp((at-gesture.offset-13)/Math.max(1,width-62));
       const i=Math.round(t*(options.length-1));
       const refresh=gesture.index!==i || nearInfinity!==!!phase;
       gesture.t=t;
       gesture.index=i;
-      // In the ∞ zone the ball follows the pointer (minus the grab offset);
-      // the hold/merge state machine still runs on the same gesture.
-      gesture.follow=nearInfinity ? at-gesture.offset : null;
       if (nearInfinity) startHold();
       else stopHold();
       if (refresh) render();
-      else positionKnob(t);
+      else positionKnob(t,phase==='merged');
     }
     bar.onpointerdown = e => {
       if (!editable() || gesture || !e.isPrimary || e.button !== 0) return;

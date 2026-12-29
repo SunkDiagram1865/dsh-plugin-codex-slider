@@ -20,7 +20,7 @@ The screenshots below use the real model DeepSeek-V4.1-Flash.
 ### Download
 
 - **Option 1 (recommended)**: Open the repository page, click the green **Code** button → **Download ZIP**, then extract it.
-- **Option 2**: Go to [Releases](https://github.com/SunkDiagram1865/dsh-plugin-codex-slider/releases/latest) and download the latest archive (for example `dsh-plugin-codex-slider-1.2.12.tgz`), then extract it to get a `package` folder.
+- **Option 2**: Go to [Releases](https://github.com/SunkDiagram1865/dsh-plugin-codex-slider/releases/latest) and download the latest archive (for example `dsh-plugin-codex-slider-1.2.11.tgz`), then extract it to get a `package` folder.
 
 After extraction, the folder should directly contain `package.json`, `cordis.patch.yml`, `client.js`, and `index.js`. Keep it in a fixed location (do not move or delete it while the plugin is installed).
 
@@ -41,7 +41,7 @@ This version is written against the interface of the Windows desktop app 0.3.0-r
 | Click the model name above | Search by name, ID, or provider. Press Esc to go back, then Esc again to close. |
 | Click the lightning bolt | Toggles the star animation and the ⚡ mark in the bottom label. The bolt only turns blue while hovered and stays gray otherwise; its tooltip reads "Uses more quota". It does not request any acceleration service or change request parameters. |
 | Click ∞ | Enables Persistent at once and switches to the highest adjustable level immediately, with no merge/charge animation. With ∞ focused, Space or Enter act like a click. |
-| Drag the white knob to ∞ and keep holding for about 1.3 s | Only a drag that starts on the slider/knob plays the animation: the knob keeps following the pointer the whole time and never snaps onto the ∞ button; wait until the knob fuses with ∞ and the track turns deep purple, then release to enable Persistent and switch to the highest adjustable level. Releasing early does not lock; Esc cancels while dragging. |
+| Drag the white knob to ∞ and keep holding for about 1.3 s | Only a drag that starts on the slider/knob plays the animation: wait until the white ball merges and the track turns deep purple, then release to enable Persistent and switch to the highest adjustable level. Releasing early does not lock; Esc cancels while dragging. |
 | Click an enabled ∞ | Unlocks Persistent while keeping the current level. Dragging to another level also unlocks. |
 | Click the reset icon at the top right | Unlocks, turns off the star effect, and restores the model's default level. |
 
