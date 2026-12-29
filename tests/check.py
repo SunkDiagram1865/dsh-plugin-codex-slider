@@ -196,9 +196,9 @@ try:
     find('.heading').click()
     find('input').send_keys('固定',Keys.ENTER)
     assert not find('.bar').is_displayed() and not js("return 'reasoningEffort' in state.current")
-    # Models without adjustable levels: no placeholder "Reasoning effort" title.
-    assert not find('.level').is_displayed()
-    assert find('.empty').text=='This model does not support reasoning effort'
+    # Models without adjustable levels: title stays, but no notice line is shown.
+    assert find('.level').is_displayed() and find('.level').text=='Reasoning effort'
+    assert not find('.empty').is_displayed()
     find('.heading').click()
     find('input').send_keys('Astra',Keys.ENTER)
     js("directory.select = async () => ({ok:false,error:{message:'模拟拒绝'}})")
