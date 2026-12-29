@@ -429,8 +429,8 @@
       el.onpointerleave=hideBubble;
       el.addEventListener('pointerdown',hideBubble);
     }
-    tooltip(chip,()=>({label:'Select reasoning effort',keys:'Ctrl+Shift'}));
-    tooltip($('.bolt'),()=> 'Uses more quota');
+    tooltip(chip,()=>({label:'Select effort',keys:'Ctrl+Shift+M'}));
+    tooltip($('.bolt'),()=> '1.5x speed\nMore usage');
     tooltip(inf,()=> pinned ? 'Unlock highest level' : 'Persistent');
     function place() {
       if (!open) return;

@@ -46,11 +46,11 @@ try:
     time.sleep(.2)
     assert not find('.card').is_displayed()
     ActionChains(browser).move_to_element(browser.find_element('css selector','h1')).pause(.05).move_to_element(find('.chip')).pause(.5).perform()
-    assert find('.bubble').text=='Select reasoning effortCtrl+Shift' and js("return document.querySelector('#demo').shadowRoot.querySelector('.bubble kbd').textContent")=='Ctrl+Shift'
+    assert find('.bubble').text=='Select effortCtrl+Shift+M' and js("return document.querySelector('#demo').shadowRoot.querySelector('.bubble kbd').textContent")=='Ctrl+Shift+M'
     find('.chip').click()
     time.sleep(.25)
     ActionChains(browser).move_to_element(find('.bolt')).pause(.5).perform()
-    assert find('.bubble').text=='Uses more quota'
+    assert find('.bubble').text=='1.5x speed\nMore usage'
     ActionChains(browser).move_to_element(find('.reset')).pause(.55).perform()
     assert not find('.bubble').is_displayed()
     ActionChains(browser).move_to_element(find('.slide')).perform()
