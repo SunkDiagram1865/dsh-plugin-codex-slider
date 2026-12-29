@@ -39,16 +39,54 @@
 - **方式一（推荐）**：打开仓库主页，点击绿色 **Code** 按钮 → **Download ZIP**，下载后解压。
 - **方式二**：到 [Releases](https://github.com/SunkDiagram1865/dsh-plugin-codex-slider/releases/latest) 下载最新版本附件（如 `dsh-plugin-codex-slider-1.2.18.tgz`），解压后得到 `package` 文件夹。
 
-解压后的文件夹里应能直接看到 `package.json`、`cordis.patch.yml`、`client.js`、`index.js`。请把它放在一个固定位置（安装期间不要移动或删除）。
+解压后的文件夹里应能直接看到 `package.json`、`cordis.patch.yml`、`client.js`、`index.js`。把该文件夹复制到本机任意固定位置（安装后不要移动或删除），下文用 `<插件目录>` 指代它的绝对路径，例如 `D:\plugins\dsh-plugin-codex-slider`。
 
-### 安装到 DeepSeek Harness
+### 方式一：DSH Desktop 插件面板（推荐）
 
-1. 打开 DeepSeek Harness，进入「插件」→「添加插件」→ 选择「安装已有插件」。
-2. 粘贴上一步文件夹的**绝对路径**（例如 `D:\plugins\dsh-plugin-codex-slider-main`，或解压 `tgz` 得到的 `package` 文件夹）。
-3. 确认安装并启用。如界面提示重启，按提示重启 Harness。
-4. 打开普通会话，点击输入框中的模型名即可看到滑条。拖动后可以用 `/model` 核对模型，并重新打开滑条查看档位。
+桌面版的 profile 由 Electron 独占管理，命令行装不了，请走面板：
 
-此版本按 Windows 桌面版 0.3.0-rc.2 的接口编写。可以在插件管理中停用或卸载。插件不改写原有插件文件。插件管理器可能将本地目录作为链接使用，请在安装期间保留源文件夹。
+1. 把插件目录复制到本机任意位置（安装后不要移动或删除）
+2. 打开 DSH Desktop →「设置」→「插件」→「添加插件」
+3. 填入 `<插件目录>` 的完整路径（不是 zip，也不是 `package.json`）
+4. 勾选信任确认 →「安装」→「立即启用」
+5. 若提示需要重启，完全退出并重开 DSH Desktop（只关窗口不够）
+
+### 方式二：DSH Web 命令行安装（`web` profile）
+
+DSH Web（`dsh web`）的 profile 不走桌面插件面板，用命令行安装：
+
+```powershell
+dsh plugin --profile web add link:"<插件目录>"
+dsh --profile web --dump-config   # 确认输出中出现 dsh-plugin-codex-slider
+```
+
+然后重启 `dsh web` 并刷新浏览器页面，打开普通会话，点击输入框中的模型名即可看到滑条；拖动后可以用 `/model` 核对模型。
+
+> 如果 CLI 提示插件与当前 dsh 版本不兼容（例如 `dsh 0.2.2-rc.5` 会提示 `installation rejected: ... incompatible with dsh 0.2.2-rc.5`），可按提示为这个精确版本授予兼容豁免后重试：
+>
+> ```powershell
+> dsh plugin --profile web allow-version dsh-plugin-codex-slider@1.2.18 --dsh-version 0.2.2-rc.5 --accept-risk
+> dsh plugin --profile web add link:"<插件目录>"
+> ```
+>
+> 若使用其他 profile（如自定义名字），把命令里的 `web` 换成对应 profile 名。
+
+### 验证已生效
+
+- 重启后点开输入框下方的模型名——应展开「推理强度滑条 + 模型列表」弹层。
+- 也可在命令行确认已安装：
+
+```powershell
+dsh plugin --profile web list | Select-String dsh-plugin-codex-slider
+```
+
+### 升级与卸载
+
+- **升级**：重新下载新版本并覆盖 `<插件目录>` 后，重新执行上面的 `dsh plugin --profile web add link:"<插件目录>"`（桌面版在面板里重装或重新指向新目录），然后重启；`add` 已指向同一目录时重新 `remove` 再 `add` 一次即可。
+- **卸载（DSH Web）**：`dsh plugin --profile web remove dsh-plugin-codex-slider`；桌面版在插件面板中停用或卸载。
+- 不要用 `Remove-Item -Recurse` 删除插件管理器创建的链接/junction（可能顺着链接删掉插件本体）。
+
+此版本按 Windows 桌面版 0.3.0-rc.2 的接口编写，并在 dsh CLI 0.2.2-rc.5 上验证过上述 `allow-version` + `add link:` 流程。插件不改写原有插件文件。插件管理器会把本地目录作为链接使用，请在安装期间保留源文件夹。
 
 ## 操作
 

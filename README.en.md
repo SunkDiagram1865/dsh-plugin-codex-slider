@@ -39,16 +39,54 @@ The screenshots below come from `preview.html` (example model GPT-6.3 Astra, moc
 - **Option 1 (recommended)**: Open the repository page, click the green **Code** button → **Download ZIP**, then extract it.
 - **Option 2**: Go to [Releases](https://github.com/SunkDiagram1865/dsh-plugin-codex-slider/releases/latest) and download the latest archive (for example `dsh-plugin-codex-slider-1.2.18.tgz`), then extract it to get a `package` folder.
 
-After extraction, the folder should directly contain `package.json`, `cordis.patch.yml`, `client.js`, and `index.js`. Keep it in a fixed location (do not move or delete it while the plugin is installed).
+After extraction, the folder should directly contain `package.json`, `cordis.patch.yml`, `client.js`, and `index.js`. Copy that folder to any fixed location on your machine (do not move or delete it while the plugin is installed). Below, `<plugin folder>` means its absolute path, e.g. `D:\plugins\dsh-plugin-codex-slider`.
 
-### Install into DeepSeek Harness
+### Option 1: DSH Desktop Plugins panel (recommended)
 
-1. Open DeepSeek Harness and go to **Plugins** → **Add plugin** → **Install existing plugin** (「插件」→「添加插件」→「安装已有插件」 in the Chinese UI).
-2. Paste the **absolute path** of the folder from the previous step (for example `D:\plugins\dsh-plugin-codex-slider-main`, or the `package` folder extracted from the `tgz`).
-3. Confirm the installation and enable the plugin. If the UI asks you to restart, restart Harness as prompted.
-4. Open a normal session and click the model name in the input box to see the slider. After dragging you can verify the model with `/model`, then reopen the slider to check the effort level.
+The Desktop profile is managed exclusively by Electron, so the CLI cannot install into it — use the panel:
 
-This version is written against the interface of the Windows desktop app 0.3.0-rc.2. You can disable or uninstall it in plugin management. The plugin does not rewrite any existing plugin files. The plugin manager may link the local directory; keep the source folder in place while the plugin is installed.
+1. Copy the plugin folder to any fixed location on this machine (do not move or delete it after installing)
+2. Open DSH Desktop → **Settings** → **Plugins** → **Add plugin**
+3. Enter the full path of `<plugin folder>` (not the zip, not `package.json`)
+4. Tick the trust confirmation → **Install** → **Enable now**
+5. If a restart is requested, quit DSH Desktop completely and reopen it (closing the window alone is not enough)
+
+### Option 2: DSH Web CLI install (the `web` profile)
+
+DSH Web (`dsh web`) does not use the Desktop plugins panel; install it from the command line:
+
+```powershell
+dsh plugin --profile web add link:"<plugin folder>"
+dsh --profile web --dump-config   # confirm dsh-plugin-codex-slider appears in the output
+```
+
+Then restart `dsh web` and refresh the browser page. Open a normal session and click the model name in the input box to see the slider; after dragging you can verify the model with `/model`.
+
+> If the CLI reports that the plugin is incompatible with the current dsh version (for example `dsh 0.2.2-rc.5` prints `installation rejected: ... incompatible with dsh 0.2.2-rc.5`), grant the exact-version exemption as suggested and retry:
+>
+> ```powershell
+> dsh plugin --profile web allow-version dsh-plugin-codex-slider@1.2.18 --dsh-version 0.2.2-rc.5 --accept-risk
+> dsh plugin --profile web add link:"<plugin folder>"
+> ```
+>
+> To use another profile (e.g. a custom name), replace `web` with that profile name.
+
+### Verify it works
+
+- After restarting, click the model name under the input box — the "reasoning effort slider + model list" popover should open.
+- You can also confirm the installation from the command line:
+
+```powershell
+dsh plugin --profile web list | Select-String dsh-plugin-codex-slider
+```
+
+### Upgrade and uninstall
+
+- **Upgrade**: download the new version, replace the contents of `<plugin folder>`, then run the `dsh plugin --profile web add link:"<plugin folder>"` command again (on Desktop, reinstall or re-point to the new folder in the panel), and restart. If `add` already points at the same folder, run `remove` once and then `add` again.
+- **Uninstall (DSH Web)**: `dsh plugin --profile web remove dsh-plugin-codex-slider`; on Desktop disable or uninstall it in the plugins panel.
+- Never delete the symlink/junction created by the plugin manager with `Remove-Item -Recurse` (it may follow the link and delete the plugin folder itself).
+
+This version is written against the interface of the Windows desktop app 0.3.0-rc.2, and the `allow-version` + `add link:` flow above was verified against dsh CLI 0.2.2-rc.5. The plugin does not rewrite any existing plugin files. The plugin manager links the local folder; keep the source folder in place while the plugin is installed.
 
 ## Usage
 
