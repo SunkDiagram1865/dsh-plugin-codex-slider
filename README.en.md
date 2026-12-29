@@ -37,7 +37,7 @@ The screenshots below come from `preview.html` (example model GPT-6.3 Astra, moc
 ### Download
 
 - **Option 1 (recommended)**: Open the repository page, click the green **Code** button → **Download ZIP**, then extract it.
-- **Option 2**: Go to [Releases](https://github.com/SunkDiagram1865/dsh-plugin-codex-slider/releases/latest) and download the latest archive (for example `dsh-plugin-codex-slider-1.2.14.tgz`), then extract it to get a `package` folder.
+- **Option 2**: Go to [Releases](https://github.com/SunkDiagram1865/dsh-plugin-codex-slider/releases/latest) and download the latest archive (for example `dsh-plugin-codex-slider-1.2.15.tgz`), then extract it to get a `package` folder.
 
 After extraction, the folder should directly contain `package.json`, `cordis.patch.yml`, `client.js`, and `index.js`. Keep it in a fixed location (do not move or delete it while the plugin is installed).
 

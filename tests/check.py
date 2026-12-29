@@ -160,6 +160,14 @@ try:
     assert not find('.note').is_displayed() and find('.model').is_displayed()
     find('.heading').click()
     assert js("return getComputedStyle(q('input')).cursor")=='default'
+    # Selected model row carries a clearly visible blue highlight (dark / light).
+    sel_bg="const r=[...q('.list').querySelectorAll('.row')].find(x=>x.getAttribute('aria-current')==='true');const cs=getComputedStyle(r);return [parseFloat(cs.backgroundColor.split(',')[3]), cs.color]"
+    dark_row=js(sel_bg)
+    assert dark_row[0]>0.2 and dark_row[1]=='rgb(148, 202, 255)', dark_row
+    js("window.setPreviewTheme('light')"); time.sleep(.35)
+    light_row=js(sel_bg)
+    assert light_row[0]>0.1 and light_row[1]=='rgb(26, 95, 208)', light_row
+    js("window.setPreviewTheme('dark')"); time.sleep(.35)
     find('input').send_keys('DeepSeek',Keys.ENTER)
     assert label()=='Persistent' and js('return state.current.reasoningEffort')=='max'
     assert js('return document.querySelector("#demo").shadowRoot.querySelectorAll(".ticks i").length')==3
