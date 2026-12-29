@@ -486,7 +486,8 @@
       const isPinned = pendingChoice?.pin ?? (pinned && (!gesture || gesture.unlock));
       const ultra = preview === 'Ultra';
       const mode = holding ? 'hold' : merged ? 'merged' : isPinned ? 'pinned' : ultra ? 'ultra' : 'plain';
-      const title = holding || merged || isPinned ? 'Persistent' : preview || 'Reasoning effort';
+      // No placeholder title for models without adjustable reasoning levels.
+      const title = holding || merged || isPinned ? 'Persistent' : preview || (options.length > 1 ? 'Reasoning effort' : '');
       chip.dataset.mode = pinned ? 'pinned' : active === 'Ultra' ? 'ultra' : 'plain';
       const chipLabel=pinned ? 'Persistent' : active;
       const level=$('.chip-level');
@@ -511,6 +512,7 @@
       $('.note').classList.toggle('visible',showNote);
       $('.note').setAttribute('aria-hidden',String(!showNote));
       $('.heading').disabled=!!gesture;
+      $('.level').hidden = !title;
       if ($('.level').textContent!==title) {
         $('.level').textContent=title;
         if (!reduced.matches && !holding) $('.level').animate([{opacity:.45},{opacity:1}],{duration:125});
