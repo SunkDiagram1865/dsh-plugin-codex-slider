@@ -37,7 +37,7 @@ The screenshots below come from `preview.html` (example model GPT-6.3 Astra, moc
 ### Download
 
 - **Option 1 (recommended)**: Open the repository page, click the green **Code** button → **Download ZIP**, then extract it.
-- **Option 2**: Go to [Releases](https://github.com/SunkDiagram1865/dsh-plugin-codex-slider/releases/latest) and download the latest archive (for example `dsh-plugin-codex-slider-1.2.18.tgz`), then extract it to get a `package` folder.
+- **Option 2**: Go to [Releases](https://github.com/SunkDiagram1865/dsh-plugin-codex-slider/releases/latest) and download the latest archive (for example `dsh-plugin-codex-slider-1.2.19.tgz`), then extract it to get a `package` folder.
 
 After extraction, the folder should directly contain `package.json`, `cordis.patch.yml`, `client.js`, and `index.js`. Copy that folder to any fixed location on your machine (do not move or delete it while the plugin is installed). Below, `<plugin folder>` means its absolute path, e.g. `D:\plugins\dsh-plugin-codex-slider`.
 
@@ -65,7 +65,7 @@ Then restart `dsh web` and refresh the browser page. Open a normal session and c
 > If the CLI reports that the plugin is incompatible with the current dsh version (for example `dsh 0.2.2-rc.5` prints `installation rejected: ... incompatible with dsh 0.2.2-rc.5`), grant the exact-version exemption as suggested and retry:
 >
 > ```powershell
-> dsh plugin --profile web allow-version dsh-plugin-codex-slider@1.2.18 --dsh-version 0.2.2-rc.5 --accept-risk
+> dsh plugin --profile web allow-version dsh-plugin-codex-slider@1.2.19 --dsh-version 0.2.2-rc.5 --accept-risk
 > dsh plugin --profile web add link:"<plugin folder>"
 > ```
 >

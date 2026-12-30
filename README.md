@@ -37,7 +37,7 @@
 ### 下载
 
 - **方式一（推荐）**：打开仓库主页，点击绿色 **Code** 按钮 → **Download ZIP**，下载后解压。
-- **方式二**：到 [Releases](https://github.com/SunkDiagram1865/dsh-plugin-codex-slider/releases/latest) 下载最新版本附件（如 `dsh-plugin-codex-slider-1.2.18.tgz`），解压后得到 `package` 文件夹。
+- **方式二**：到 [Releases](https://github.com/SunkDiagram1865/dsh-plugin-codex-slider/releases/latest) 下载最新版本附件（如 `dsh-plugin-codex-slider-1.2.19.tgz`），解压后得到 `package` 文件夹。
 
 解压后的文件夹里应能直接看到 `package.json`、`cordis.patch.yml`、`client.js`、`index.js`。把该文件夹复制到本机任意固定位置（安装后不要移动或删除），下文用 `<插件目录>` 指代它的绝对路径，例如 `D:\plugins\dsh-plugin-codex-slider`。
 
@@ -65,7 +65,7 @@ dsh --profile web --dump-config   # 确认输出中出现 dsh-plugin-codex-slide
 > 如果 CLI 提示插件与当前 dsh 版本不兼容（例如 `dsh 0.2.2-rc.5` 会提示 `installation rejected: ... incompatible with dsh 0.2.2-rc.5`），可按提示为这个精确版本授予兼容豁免后重试：
 >
 > ```powershell
-> dsh plugin --profile web allow-version dsh-plugin-codex-slider@1.2.18 --dsh-version 0.2.2-rc.5 --accept-risk
+> dsh plugin --profile web allow-version dsh-plugin-codex-slider@1.2.19 --dsh-version 0.2.2-rc.5 --accept-risk
 > dsh plugin --profile web add link:"<插件目录>"
 > ```
 >
