@@ -92,7 +92,7 @@ This version is written against the interface of the Windows desktop app 0.3.0-r
 
 | Action | Result |
 | --- | --- |
-| Drag or click the slider | The white knob follows the pointer and keeps the grab offset from where you pressed. The title previews the nearest level in real time; releasing snaps to the notch and commits the selection to the current session. Arrow keys move one level at a time; Home / End jump to either end. |
+| Drag or click the slider | The white knob follows the pointer and keeps the grab offset from where you pressed, and enlarges on mouse hover or while pressed/dragged. The title previews the nearest level in real time; releasing snaps to the notch and commits the selection to the current session. Arrow keys move one level at a time; Home / End jump to either end. |
 | Click the model name above | Search by name, ID, or provider. Press Esc to go back, then Esc again to close. |
 | Click the lightning bolt | Toggles the star animation and the ⚡ mark in the bottom label. The bolt is blue while lightning is on and gray while it is off; hovering only tints the button background and does not change the icon color. Its tooltip reads "1.5x speed / More usage" (two lines). It does not request any acceleration service or change request parameters. |
 | Click ∞ | Enables Persistent at once and switches to the highest adjustable level immediately, with no merge/charge animation. With ∞ focused, Space or Enter act like a click. |

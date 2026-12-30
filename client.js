@@ -253,7 +253,7 @@
     const reduced = win.matchMedia('(prefers-reduced-motion: reduce)');
     const bubble = $('.bubble'), bridge = $('.bridge path'), knob = $('.knob');
     const burst = $('.burst');
-    let bubbleTimer, hoverDot, motion, motionTime, x, goal, velocity=0, zoom=1, zoomSpeed=0;
+    let bubbleTimer, hoverDot, hoverKnob=false, motion, motionTime, x, goal, velocity=0, zoom=1, zoomSpeed=0;
     let width=230, lastMode='', lastBurst=-Infinity;
     let orbitStars=[], orbitPhase=0, orbitOn=false, orbitFrame=0, orbitLast=0;
     const abort = new win.AbortController();
@@ -366,12 +366,14 @@
       const dt=Math.max(.001,Math.min(.14,(now-motionTime)/1000));
       motionTime=now;
       const pressed=gesture && !gesture.unlock && phase!=='merged';
-      const size=pressed ? 8/7 : 1;
-      const rate=phase==='pull' ? 12 : pressed ? 29 : 25;
+      const hovered=hoverKnob && !gesture && phase!=='merged' && editable();
+      const active=pressed || hovered;
+      const size=active ? 8/7 : 1;
+      const rate=phase==='pull' ? 12 : active ? 29 : 25;
       // Small integration steps keep the release spring stable on slower frames.
       const count=Math.ceil(dt*240), step=dt/count;
       for(let i=0; i<count; i++){
-        velocity+=((goal-x)*rate*rate-velocity*rate*(pressed?1.94:1.51))*step;
+        velocity+=((goal-x)*rate*rate-velocity*rate*(active?1.94:1.51))*step;
         x=Math.min(width-14,Math.max(13,x+velocity*step));
         zoomSpeed+=((size-zoom)*1156-zoomSpeed*47)*step;
         zoom+=zoomSpeed*step;
@@ -388,6 +390,16 @@
         x=goal; zoom=1; velocity=zoomSpeed=0;
         drawKnob();
       } else if (!motion) {
+        motionTime=win.performance.now();
+        motion=win.requestAnimationFrame(animate);
+      }
+    }
+    function setKnobHover(next) {
+      next=!!next && !reduced.matches;
+      if (hoverKnob===next) return;
+      hoverKnob=next;
+      if (!open || picking || bar.hidden) return;
+      if (!motion) {
         motionTime=win.performance.now();
         motion=win.requestAnimationFrame(animate);
       }
@@ -498,7 +510,7 @@
       $('.chip-level').hidden = !active && !pinned;
       $('.chip svg').toggleAttribute('hidden', !fast);
       chip.setAttribute('aria-expanded', String(open));
-      if (!open) { setOrbit(false); return; }
+      if (!open) { hoverKnob=false; setOrbit(false); return; }
       card.dataset.mode = mode;
       card.dataset.page = picking ? 'models' : 'effort';
       $('.main').hidden = picking;
@@ -521,14 +533,14 @@
       $('.msg').hidden = !message && !(picking && snapshot.failures?.length);
       $('.msg span').textContent = message;
       $('.retry').disabled = busy();
-      if (picking) return;
+      if (picking) { hoverKnob=false; return; }
       bar.hidden = options.length < 2;
       // A model without adjustable levels shows the title and model name only:
       // the "does not support reasoning effort" notice line is not rendered.
       $('.empty').hidden = !bar.hidden || (!!model && !options.length);
       $('.empty').textContent = !model ? snapshot.status==='loading' ? 'Loading models…' : 'Click the model name above to choose a model'
         : options.length ? 'This model supports only one level' : 'This model does not support reasoning effort';
-      if (bar.hidden) { setOrbit(false); return; }
+      if (bar.hidden) { hoverKnob=false; setOrbit(false); return; }
       const progress = gesture?.t ?? pos(previewIndex,options.length);
       const cosmic = isPinned || ultra || !!phase;
       const joined = isPinned || merged;
@@ -730,8 +742,10 @@
     }
     function move(e) {
       if (!gesture) {
-        if (e.pointerType!=='mouse' || !editable()) return;
-        const {x:at}=pointer(e);
+        if (e.pointerType!=='mouse') { setKnobHover(false); return; }
+        const {x:at,y}=pointer(e);
+        setKnobHover(editable() && !knob.hidden && Math.hypot(at-x,y-14)<=16);
+        if (!editable()) return;
         const n=options.length-1;
         const i=Math.round((at-13)*n/Math.max(1,width-62));
         hover(Math.abs(at-coordinate(i/n))<7 ? i : -1);
@@ -768,7 +782,7 @@
       move(e);
     };
     bar.onpointermove = move;
-    bar.onpointerleave = () => hover(-1);
+    bar.onpointerleave = () => { hover(-1); setKnobHover(false); };
     function finish() {
       const {index:i} = gesture;
       const ready=phase==='merged';
